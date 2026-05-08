@@ -1,0 +1,22 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
+
+@Schema({
+  timestamps: true,
+})
+export class ImageGallary extends Document {
+  @Prop()
+  name: string;
+
+  @Prop({
+    type: Object, // Specify the type as Object for the image field
+    required: true, // Adjust this based on your requirements
+  })
+  image: {
+    originalname: string;
+    filename: string;
+    path: string;
+  };
+}
+
+export const ImageGallarySchema = SchemaFactory.createForClass(ImageGallary);

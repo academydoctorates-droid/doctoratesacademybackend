@@ -1,0 +1,11 @@
+// reset-password.dto.ts
+import { IsEmail, IsString, MinLength } from 'class-validator';
+
+export class ResetPasswordDto {
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  @MinLength(6) // Adjust the minimum length as needed
+  newPassword: string;
+}
